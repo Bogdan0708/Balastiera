@@ -1,0 +1,166 @@
+# ============================================================
+# Balastiera_Concept — PRO INFRA Project Configuration
+# All values are PLACEHOLDERS — update with real data
+# ============================================================
+
+# --- Identitate solicitant ---
+project_name: "Balastiera_Concept"  # TODO: de actualizat cu date reale
+applicant_name: "SC Balastiera Concept SRL"  # TODO: de actualizat cu date reale
+cui: "RO00000000"  # TODO: de actualizat cu date reale
+nr_registru_comert: "J24/0000/2020"  # TODO: de actualizat cu date reale
+caen_code_primary: "0812"  # TODO: de actualizat cu date reale
+reprezentant_legal: "[de completat]"  # TODO: de actualizat cu date reale
+
+# --- Locatie (Iza-specific) ---
+locatie:
+  judet: "Maramures"  # TODO: de actualizat cu date reale
+  uat: "[de completat]"  # TODO: de actualizat cu date reale
+  zona: "Valea Izei, corridor Sacel-Sighetu Marmatiei"  # TODO: de actualizat cu date reale
+  coordonate_gps: "[de completat]"  # TODO: de actualizat cu date reale
+  tip_proprietate: "[de completat]"  # concesiune / inchiriere / proprietate  # TODO: de actualizat cu date reale
+  numar_cadastral: "[de completat]"  # TODO: de actualizat cu date reale
+  suprafata_exploatare_ha: 0.0  # TODO: de actualizat cu date reale
+
+# --- Echipamente existente (before) ---
+echipamente_existente:
+  - denumire: "Excavator diesel"  # TODO: de actualizat cu date reale
+    tip_combustibil: "motorina"  # TODO: de actualizat cu date reale
+    putere_kw: 130  # TODO: de actualizat cu date reale
+    consum_specific: 22.0  # litri/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1800  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 0  # calculat din litri * factor conversie  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 39600  # TODO: de actualizat cu date reale
+
+  - denumire: "Incarcator frontal diesel"  # TODO: de actualizat cu date reale
+    tip_combustibil: "motorina"  # TODO: de actualizat cu date reale
+    putere_kw: 100  # TODO: de actualizat cu date reale
+    consum_specific: 16.0  # litri/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1600  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 0  # calculat din litri * factor conversie  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 25600  # TODO: de actualizat cu date reale
+
+  - denumire: "Statie sortare-concasare electrica veche"  # TODO: de actualizat cu date reale
+    tip_combustibil: "electricitate"  # TODO: de actualizat cu date reale
+    putere_kw: 200  # TODO: de actualizat cu date reale
+    consum_specific: 200.0  # kWh/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1600  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 320000  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 0  # TODO: de actualizat cu date reale
+
+  - denumire: "Dumper diesel"  # TODO: de actualizat cu date reale
+    tip_combustibil: "motorina"  # TODO: de actualizat cu date reale
+    putere_kw: 85  # TODO: de actualizat cu date reale
+    consum_specific: 12.0  # litri/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1400  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 0  # calculat din litri * factor conversie  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 16800  # TODO: de actualizat cu date reale
+
+# --- Echipamente noi (after) ---
+echipamente_noi:
+  - denumire: "Excavator electric"  # TODO: de actualizat cu date reale
+    tip_combustibil: "electricitate"  # TODO: de actualizat cu date reale
+    putere_kw: 130  # TODO: de actualizat cu date reale
+    consum_specific: 110.0  # kWh/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1800  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 198000  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 0  # TODO: de actualizat cu date reale
+
+  - denumire: "Incarcator frontal electric"  # TODO: de actualizat cu date reale
+    tip_combustibil: "electricitate"  # TODO: de actualizat cu date reale
+    putere_kw: 100  # TODO: de actualizat cu date reale
+    consum_specific: 80.0  # kWh/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1600  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 128000  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 0  # TODO: de actualizat cu date reale
+
+  - denumire: "Statie sortare-concasare modernizata"  # TODO: de actualizat cu date reale
+    tip_combustibil: "electricitate"  # TODO: de actualizat cu date reale
+    putere_kw: 160  # TODO: de actualizat cu date reale
+    consum_specific: 160.0  # kWh/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1600  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 256000  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 0  # TODO: de actualizat cu date reale
+
+  - denumire: "Benzi transportoare electrice"  # TODO: de actualizat cu date reale
+    tip_combustibil: "electricitate"  # TODO: de actualizat cu date reale
+    putere_kw: 45  # TODO: de actualizat cu date reale
+    consum_specific: 45.0  # kWh/ora  # TODO: de actualizat cu date reale
+    ore_functionare_an: 1600  # TODO: de actualizat cu date reale
+    consum_anual_kwh: 72000  # TODO: de actualizat cu date reale
+    consum_anual_litri_motorina: 0  # TODO: de actualizat cu date reale
+
+# --- Factori de conversie ---
+factori_conversie:
+  factor_conversie_motorina_kwh_per_litru: 10.0  # TODO: de actualizat cu date reale
+  factor_emisii_motorina_kg_co2_per_litru: 2.67  # TODO: de actualizat cu date reale
+  factor_emisii_retea_electrica_kg_co2_per_kwh: 0.30  # TODO: de actualizat cu factorul oficial ANRE/Transelectrica
+
+# --- Consum energetic (all in MWh/an) ---
+consum_energetic:
+  baseline_total_mwh_an: 2800  # TODO: de actualizat cu date reale
+  baseline_motorina_mwh_an: 1800  # TODO: de actualizat cu date reale
+  baseline_electricitate_mwh_an: 1000  # TODO: de actualizat cu date reale
+  post_project_total_mwh_an: 1600  # TODO: de actualizat cu date reale
+  post_project_motorina_mwh_an: 200  # TODO: de actualizat cu date reale
+  post_project_electricitate_mwh_an: 1400  # TODO: de actualizat cu date reale
+  economii_mwh_an: 1200  # TODO: de actualizat cu date reale
+
+# --- Preturi energie ---
+preturi_energie:
+  pret_electricitate_eur_kwh: 0.15  # TODO: de actualizat cu date reale
+  pret_motorina_eur_litru: 1.40  # TODO: de actualizat cu date reale
+  curs_eur_ron: 4.97  # TODO: de actualizat cu date reale
+
+# --- CAPEX ---
+capex:
+  echipamente_noi_eur: 1500000  # TODO: de actualizat cu date reale
+  montaj_punere_functiune_eur: 150000  # TODO: de actualizat cu date reale
+  sistem_ems_eur: 80000  # TODO: de actualizat cu date reale
+  parc_fotovoltaic_eur: 120000  # TODO: de actualizat cu date reale
+  alte_cheltuieli_eligibile_eur: 50000  # TODO: de actualizat cu date reale
+  total_eligibil_eur: 1900000  # TODO: de actualizat cu date reale
+  cheltuieli_neeligibile_eur: 200000  # TODO: de actualizat cu date reale
+  total_proiect_eur: 2100000  # TODO: de actualizat cu date reale
+
+# --- Finantare ---
+finantare:
+  ajutor_solicitat_eur: 1500000  # TODO: de actualizat cu date reale
+  contributie_proprie_eur: 600000  # TODO: de actualizat cu date reale
+  tva_neeligibil_eur: 399000  # TODO: de actualizat cu date reale
+  intensitate_ajutor_percent: 79  # TODO: de actualizat cu date reale
+
+# --- Indicator punctaj ---
+indicator_punctaj:
+  indicator_eur_per_mwh: 1250  # = ajutor_solicitat / economii_mwh_an  # TODO: de actualizat cu date reale
+  renewable_energy_share_percent: 11.25  # TODO: de actualizat cu date reale
+
+# --- Surse regenerabile ---
+surse_regenerabile:
+  tip_sursa: "fotovoltaic_on_site"  # TODO: de actualizat cu date reale
+  putere_instalata_kwp: 150  # TODO: de actualizat cu date reale
+  productie_estimata_kwh_an: 180000  # TODO: de actualizat cu date reale
+  procent_din_consum_total: 11.25  # TODO: de actualizat cu date reale
+  cost_instalare_eur: 120000  # TODO: de actualizat cu date reale
+  # Optional PPA fields:
+  tip_contract_ppa: "[de completat daca e cazul]"  # TODO: de actualizat cu date reale
+  furnizor_ppa: "[de completat daca e cazul]"  # TODO: de actualizat cu date reale
+  pret_ppa_eur_kwh: 0.0  # TODO: de actualizat cu date reale
+  durata_contract_ani: 0  # TODO: de actualizat cu date reale
+
+# --- Timeline ---
+timeline:
+  data_start: "2026-Q4"  # TODO: de actualizat cu date reale
+  data_finalizare: "2029-Q2"  # max 30.06.2030  # TODO: de actualizat cu date reale
+  etape_majore:
+    - name: "Obtinere avize si autorizatii"  # TODO: de actualizat cu date reale
+      date: "2026-Q4 - 2027-Q2"  # TODO: de actualizat cu date reale
+    - name: "Achizitie echipamente"  # TODO: de actualizat cu date reale
+      date: "2027-Q2 - 2027-Q4"  # TODO: de actualizat cu date reale
+    - name: "Montaj si punere in functiune"  # TODO: de actualizat cu date reale
+      date: "2027-Q4 - 2028-Q2"  # TODO: de actualizat cu date reale
+    - name: "Instalare parc fotovoltaic"  # TODO: de actualizat cu date reale
+      date: "2028-Q1 - 2028-Q3"  # TODO: de actualizat cu date reale
+    - name: "Testare si optimizare EMS"  # TODO: de actualizat cu date reale
+      date: "2028-Q3 - 2028-Q4"  # TODO: de actualizat cu date reale
+    - name: "Monitorizare si raportare finala"  # TODO: de actualizat cu date reale
+      date: "2029-Q1 - 2029-Q2"  # TODO: de actualizat cu date reale
