@@ -16,6 +16,24 @@ Pachet complet de documente-șablon pentru un proiect de finanțare PRO INFRA (F
 - **Format:** Single YAML config + standalone Markdown documents. No cross-file dependencies.
 - **Renewables:** Full treatment — on-site PV sizing, cost, EMS integration, PPA alternative, justification for 10% scoring criterion
 - **Legal references:** Generic only — `conform legislației naționale în vigoare [TODO]`, never fabricated article numbers
+- **Cererea de finanțare (formularul oficial):** Lives outside this package — it is an MTI-issued form that the consultant fills separately. The checklist references it as a required document but we do not template it.
+- **Scoring weights:** 90% EUR/MWh, 10% renewable share — these are assumptions based on the published PRO INFRA schema description. `[TODO – de confirmat cu versiunea finală a Ghidului Solicitantului]`
+
+## Formatting Conventions
+
+All Markdown files follow these rules:
+
+- **Heading levels:** `#` for document title, `##` for major sections, `###` for subsections. No deeper than `####`.
+- **Tables:** Pipe-delimited Markdown (no HTML tables).
+- **Placeholders:** `[TODO – descriere]` for items requiring legal/technical input from a specialist. `[de completat]` for simple data fields the consultant fills in. These are distinct: `[TODO]` = needs expert, `[de completat]` = needs data.
+- **Key naming in YAML:** `snake_case`, Romanian words, no diacritics in keys (e.g., `pret_electricitate` not `preț_electricitate`).
+- **Comments in YAML:** `# TODO: de actualizat cu date reale` on every placeholder value.
+- **Per-file header:** Each `.md` file starts with a title (`# Titlul documentului`) and a metadata block:
+  ```
+  **Proiect:** Balastiera_Concept
+  **Schema:** PRO INFRA — Fondul pentru Modernizare
+  **Versiune:** DRAFT v0.1 — [TODO – data actualizării]
+  ```
 
 ## Repository Structure
 
@@ -54,10 +72,12 @@ Balastiera_Concept_PRO_INFRA/
 Central reference file with all project parameters. Sections:
 
 ### Identitate solicitant
-- `project_name`, `applicant_name` (SC Balastiera Concept SRL), `cui`, `nr_registru_comert`, `caen_code_primary`, `caen_code_secondary`, `reprezentant_legal`
+- `project_name`, `applicant_name` (SC Balastiera Concept SRL), `cui`, `nr_registru_comert`, `caen_code_primary`, `reprezentant_legal`
+
+Note: `caen_code_secondary` is intentionally omitted. If the applicant has a secondary CAEN relevant to the project, it should be added to the Sinteza and Declarații documents manually.
 
 ### Locație (Iza-specific)
-- Single location entry: `judet: Maramureș`, `uat: [TODO]`, `zona: Valea Izei, corridor Săcel–Sighetu Marmației`, `coordonate_gps`, `tip_proprietate` (concesiune/închiriere/proprietate), `numar_cadastral`, `suprafata_exploatare_ha`
+- Single location entry: `judet: Maramures`, `uat: [TODO]`, `zona: Valea Izei, corridor Sacel–Sighetu Marmatiei`, `coordonate_gps`, `tip_proprietate` (concesiune/închiriere/proprietate), `numar_cadastral`, `suprafata_exploatare_ha`
 
 ### Echipamente existente (situația "before")
 List of items, each with: `denumire`, `tip_combustibil` (motorină/electricitate), `putere_kw`, `consum_specific`, `ore_functionare_an`, `consum_anual_kwh`, `consum_anual_litri_motorina`
@@ -65,33 +85,80 @@ List of items, each with: `denumire`, `tip_combustibil` (motorină/electricitate
 ### Echipamente noi (situația "after")
 Same structure — electric/low-emission replacements.
 
+### Factori de conversie
+- `factor_conversie_motorina_kwh_per_litru: 10.0` — standard diesel-to-kWh factor, used consistently across all documents
+- `factor_emisii_motorina_kg_co2_per_litru: 2.67` — diesel CO₂ emission factor
+- `factor_emisii_retea_electrica_kg_co2_per_kwh: 0.30` — Romanian grid average CO₂ emission factor `# TODO: de actualizat cu factorul oficial ANRE/Transelectrica`
+
 ### Consum energetic
-- `baseline_total_kwh_an`, `baseline_motorina_litri_an`, `baseline_total_mwh_an`
-- `post_project_total_kwh_an`, `post_project_motorina_litri_an`, `post_project_total_mwh_an`
+All values in MWh/an (single unit to avoid inconsistency):
+- `baseline_total_mwh_an`, `baseline_motorina_mwh_an`, `baseline_electricitate_mwh_an`
+- `post_project_total_mwh_an`, `post_project_motorina_mwh_an`, `post_project_electricitate_mwh_an`
 - `economii_mwh_an` (delta)
 
 ### Prețuri energie
 - `pret_electricitate_eur_kwh`, `pret_motorina_eur_litru`, `curs_eur_ron`
 
-### CAPEX
-- `echipamente_noi_eur`, `montaj_punere_functiune_eur`, `sistem_ems_eur`, `parc_fotovoltaic_eur`, `alte_cheltuieli_eligibile_eur`, `total_eligibil_eur`
-- `cheltuieli_neeligibile_eur` (construcții, proiectare, consultanță)
-- `total_proiect_eur`
+### CAPEX — placeholder value ranges for the developer
+
+| Field | Placeholder value (EUR) | Realistic range |
+|---|---|---|
+| `echipamente_noi_eur` | 1,500,000 | 800,000 – 3,000,000 |
+| `montaj_punere_functiune_eur` | 150,000 | 80,000 – 300,000 |
+| `sistem_ems_eur` | 80,000 | 40,000 – 150,000 |
+| `parc_fotovoltaic_eur` | 120,000 | 80,000 – 250,000 |
+| `alte_cheltuieli_eligibile_eur` | 50,000 | 20,000 – 100,000 |
+| `total_eligibil_eur` | 1,900,000 | computed sum |
+| `cheltuieli_neeligibile_eur` | 200,000 | 100,000 – 400,000 |
+| `total_proiect_eur` | 2,100,000 | computed sum |
 
 ### Finanțare
-- `ajutor_solicitat_eur`, `contributie_proprie_eur`, `tva_neeligibil_eur`
+- `ajutor_solicitat_eur: 1,500,000` `# TODO: de actualizat` — placeholder ~79% intensity
+- `contributie_proprie_eur: 600,000` `# TODO: de actualizat`
+- `tva_neeligibil_eur: 399,000` `# TODO: de actualizat`
+- `intensitate_ajutor_percent: 79` `# TODO: de verificat plafonul maxim conform schemei PRO INFRA`
 
 ### Indicator punctaj
-- `indicator_eur_per_mwh` (= ajutor_solicitat / economii_mwh_an) — 90% scoring criterion
-- `renewable_energy_share_percent` — 10% scoring criterion
+- `indicator_eur_per_mwh` (= ajutor_solicitat / economii_mwh_an) — 90% scoring criterion `[TODO – de confirmat cu Ghidul Solicitantului]`
+- `renewable_energy_share_percent` — 10% scoring criterion `[TODO – de confirmat cu Ghidul Solicitantului]`
+
+### Energie — placeholder value ranges
+
+| Parameter | Placeholder | Realistic range | Unit |
+|---|---|---|---|
+| `baseline_total_mwh_an` | 2,800 | 1,500 – 5,000 | MWh/an |
+| `post_project_total_mwh_an` | 1,600 | 800 – 3,000 | MWh/an |
+| `economii_mwh_an` | 1,200 | 500 – 2,500 | MWh/an |
+| `indicator_eur_per_mwh` | 1,250 | 500 – 3,000 | EUR/MWh |
 
 ### Surse regenerabile
-- `tip_sursa` (fotovoltaic on-site / PPA / mixt), `putere_instalata_kwp`, `productie_estimata_kwh_an`, `procent_din_consum_total`, `cost_instalare_eur`, `tip_contract_ppa`
+- `tip_sursa: fotovoltaic_on_site`, `putere_instalata_kwp: 150`, `productie_estimata_kwh_an: 180000`, `procent_din_consum_total: 11.25`, `cost_instalare_eur: 120000`
+- Optional PPA fields: `tip_contract_ppa`, `furnizor_ppa`, `pret_ppa_eur_kwh`, `durata_contract_ani`
 
 ### Timeline
-- `data_start`, `data_finalizare` (max 30.06.2030), `etape_majore` (list of milestone name + date pairs)
+- `data_start: 2026-Q4`, `data_finalizare: 2029-Q2` (max 30.06.2030), `etape_majore` (list of milestone name + date pairs)
 
-All values: realistic placeholder numbers, every value commented `# TODO: de actualizat cu date reale`.
+All values: realistic placeholder numbers as shown in the ranges above, every value commented `# TODO: de actualizat cu date reale`.
+
+### YAML sample (first 15 lines)
+
+```yaml
+# ============================================================
+# Balastiera_Concept — PRO INFRA Project Configuration
+# All values are PLACEHOLDERS — update with real data
+# ============================================================
+
+project_name: "Balastiera_Concept"              # TODO: de actualizat cu date reale
+applicant_name: "SC Balastiera Concept SRL"      # TODO: de actualizat cu date reale
+cui: "RO00000000"                                # TODO: de actualizat cu date reale
+nr_registru_comert: "J24/0000/2020"              # TODO: de actualizat cu date reale
+caen_code_primary: "0812"                        # TODO: verificat cod CAEN exact
+reprezentant_legal: "[de completat]"             # TODO: de actualizat cu date reale
+
+locatie:
+  judet: "Maramures"
+  uat: "[de completat]"                          # TODO: de actualizat cu date reale
+```
 
 ## Section 2: Administrative Documents (`01_Administrativ/`)
 
@@ -102,6 +169,7 @@ All values: realistic placeholder numbers, every value commented `# TODO: de act
 4. **Indicatori cheie** — mini-table: economii energie (MWh/an), indicator EUR/MWh, reducere emisii CO₂ (t/an), procent surse regenerabile
 5. **Buget și finanțare** — total eligibil, ajutor solicitat, contribuție proprie
 6. **Calendar** — high-level milestones
+7. **Conformitate DNSH** — paragraph stating project alignment with Do No Significant Harm principles (climate, water, circular economy, pollution, biodiversity) with `[TODO – de dezvoltat dacă Ghidul Solicitantului solicită evaluare DNSH explicită]`
 
 ### `02_Declaratii_angajamente.md` — Declarations & Commitments
 8-10 standard declarations:
@@ -112,11 +180,42 @@ All values: realistic placeholder numbers, every value commented `# TODO: de act
 - Equal opportunities & non-discrimination
 - Data accuracy commitment
 - Commitment to maintain investment for minimum period
+- DNSH commitment — declaration that the investment does no significant harm to environmental objectives
 - Each: generic text + `[TODO – de adaptat la modelul oficial din Ghidul Solicitantului]`
 
 ### `03_Checklist_documente.md` — Document Checklist
 Markdown table: `Nr. crt. | Document | Obligatoriu/Opțional | Status | Observații`
-~25-30 rows: cerere finanțare, certificat constatator ONRC, bilanțuri (3 ani), certificat fiscal ANAF, certificat fiscal local, extras CF, contract concesiune/închiriere, audit energetic, oferte echipamente, deviz estimativ, plan de situație, acord de mediu/clasare, aviz gospodărire ape, declarații, scrisori de intenție, etc.
+
+Explicit row list (27 rows):
+1. Cerere de finanțare (formularul oficial MTI)
+2. Certificat constatator ONRC (nu mai vechi de 30 zile)
+3. Act constitutiv și modificări
+4. Bilanț contabil anul N-1
+5. Bilanț contabil anul N-2
+6. Bilanț contabil anul N-3
+7. Certificat de atestare fiscală ANAF
+8. Certificat de atestare fiscală autoritate locală
+9. Extras de carte funciară (nu mai vechi de 30 zile)
+10. Contract de concesiune / închiriere / proprietate teren
+11. Certificat de urbanism
+12. Autorizație de construire (dacă e cazul)
+13. Acord de mediu / Decizie de clasare
+14. Aviz de gospodărire a apelor
+15. Licență de exploatare ANRM / Permis de exploatare
+16. Audit energetic (realizat de auditor autorizat ANRE)
+17. Oferte de preț echipamente (minim 2 per categorie)
+18. Deviz estimativ general
+19. Plan de situație / Schiță amplasament
+20. Memoriu tehnic / Descriere tehnică investiție
+21. Analiza cost-beneficiu
+22. Declarație de eligibilitate
+23. Declarație privind ajutoarele de stat
+24. Declarație privind lipsa dublei finanțări
+25. Declarație angajament menținere investiție
+26. Scrisori de intenție de la clienți (opțional)
+27. Documentație surse regenerabile (ofertă PV / draft PPA)
+
+Note: `[TODO – de verificat cu checklist-ul oficial din Ghidul Solicitantului, versiunea în vigoare la data depunerii]`
 
 ## Section 3: Technical Documentation (`02_Tehnic/`)
 
@@ -132,36 +231,61 @@ Markdown table: `Nr. crt. | Document | Obligatoriu/Opțional | Status | Observa�
 Tables:
 - Before/after comparison: capacity (t/h), annual production (t/an), specific energy consumption (kWh/t), total consumption (MWh/an), CO₂ emissions (t/an)
 - Aggregate types produced (sort 0-4, 4-8, 8-16, 16-32, ballast) with annual tonnage
+- CO₂ calculation methodology: uses emission factors from `project_config.yaml` (diesel: 2.67 kgCO₂/l, grid electricity: 0.30 kgCO₂/kWh). Formula: `CO₂_baseline = litri_motorina × 2.67 + kWh_electricitate × 0.30`, same for post-project. Difference = reduction.
 
 ### `03_Matrice_riscuri.md` — Risk Matrix
-Table: `Risc | Categorie | Probabilitate | Impact | Nivel | Măsuri de mitigare`
-Categories: Tehnic, Mediu, Financiar, Implementare. ~12-15 risks with placeholder mitigation.
+Table: `Risc | Categorie | Probabilitate (S/M/R) | Impact (S/M/R) | Nivel | Măsuri de mitigare`
+
+Explicit risk list (14 risks):
+
+**Tehnic (4):**
+1. Întârziere livrare echipamente electrice — M/R/Mediu — diversificarea furnizorilor, clauze contractuale
+2. Probleme de integrare echipamente noi cu infrastructura existentă — S/M/Scăzut — testare pilot, suport tehnic furnizor
+3. Performanță energetică sub așteptări — S/R/Mediu — audit energetic riguros, garanții performanță
+4. Defecțiuni EMS / sistem monitorizare — S/M/Scăzut — contract mentenanță, redundanță senzori
+
+**Mediu (4):**
+5. Întârziere obținere acord de mediu (sensibilitate Valea Izei) — M/R/Ridicat — depunere timpurie, studiu impact complet, consultare APM
+6. Condiții restrictive de la ABA Someș-Tisa (regim hidrologic) — M/M/Mediu — studiu hidrologic detaliat, proiectare adaptată
+7. Opoziție comunitate locală (patrimoniu cultural) — S/M/Scăzut — consultare publică, plan refacere mediu atractiv
+8. Natura 2000 evaluare adecvată necesară — S/R/Mediu — verificare timpurie cu APM, screening Natura 2000
+
+**Financiar (3):**
+9. Creștere prețuri echipamente peste buget — M/M/Mediu — marjă de contingență, actualizare oferte
+10. Fluctuație curs EUR/RON — M/S/Scăzut — monitorizare, clauze de actualizare
+11. Modificare prețuri energie (afectează calculul economiilor) — M/M/Mediu — analiză sensibilitate, scenarii multiple
+
+**Implementare (3):**
+12. Modificare/revizuire schemă PRO INFRA pe parcurs — M/R/Ridicat — monitorizare continuă, consultant dedicat
+13. Indisponibilitate contractori montaj — S/M/Scăzut — identificare timpurie, contracte cadru
+14. Depășire termen implementare (deadline 30.06.2030) — S/R/Mediu — calendar cu marjă, monitorizare jaloane
 
 ## Section 4: Energy Section (`03_Energie/`) — Critical for Scoring
 
 ### `01_Audit_energetic_schelet.md` — Energy Audit Skeleton
 1. **Obiectul auditului** — installation identification, perimeter, reference period
-2. **Metodologie** — generic reference to energy efficiency legislation and audit standards. `[TODO – completat de auditor energetic autorizat]`
-3. **Situația de referință** — by source: motorină (litri/an → MWh at 10.0 kWh/l), electricitate (kWh/an), broken down by equipment. Total baseline MWh/an.
+2. **Metodologie** — generic reference to energy efficiency legislation and audit standards. Conversion factors from `project_config.yaml` (diesel 10.0 kWh/l). `[TODO – completat de auditor energetic autorizat ANRE]`
+3. **Situația de referință** — by source: motorină (litri/an → MWh using factor 10.0 kWh/l from config), electricitate (kWh/an → MWh), broken down by equipment. Total baseline MWh/an.
 4. **Scenariul cu proiect** — same structure, diesel eliminated/reduced, efficient electricity. Total post-project MWh/an.
 5. **Calculul economiilor** — `Economii = Baseline - Post-proiect` (MWh/an)
-6. **Conversie EUR/MWh** — link to dedicated calculation document
-7. **Concluzii** — template for auditor
-8. **Notă** — disclaimer: skeleton for authorized ANRE energy auditor
+6. **Calculul reducerii emisiilor CO₂** — using emission factors from config: `Reducere CO₂ = CO₂_baseline - CO₂_post_proiect` (t CO₂/an)
+7. **Conversie EUR/MWh** — link to dedicated calculation document
+8. **Concluzii** — template for auditor
+9. **Notă** — disclaimer: skeleton for authorized ANRE energy auditor
 
 ### `02_Calcul_EUR_per_MWh.md` — EUR/MWh Indicator (90% of Score)
-1. **Formula:** `Indicator = Ajutor solicitat (EUR) / Economii energie (MWh/an)`. Lower = better. Ranked ascending.
+1. **Formula:** `Indicator = Ajutor solicitat (EUR) / Economii energie (MWh/an)`. Lower = better. Ranked ascending. `[TODO – de confirmat formula exactă cu Ghidul Solicitantului]`
 2. **Calculation table:** Consum referință, Consum după proiect, Economii, Ajutor solicitat, Indicator EUR/MWh — with Valoare, Unitate, Sursa columns
 3. **Optimization strategies:** maximize diesel replacement savings, minimize requested aid, include all legitimate EMS savings, must be auditor-defensible
 4. **Sensitivity analysis:** placeholder table varying aid ±10% and savings ±10%
 
 ### `03_Surse_regenerabile.md` — Renewables (10% of Score)
 1. **Options overview:** on-site PV, PPA, hybrid
-2. **On-site PV sizing:** annual consumption post-project → target % → required kWh/an → irradiance Maramureș (~1,050-1,150 kWh/m²/an) → kWp needed → area m². Placeholder: ~150 kWp → ~180,000 kWh/an.
-3. **PV cost breakdown:** panels, inverters, mounting, cabling, connection, commissioning. EUR/kWp reference range.
+2. **On-site PV sizing:** annual consumption post-project → target % → required kWh/an → irradiance Maramureș (~1,050-1,150 kWh/m²/an) → kWp needed → area m². Placeholder: ~150 kWp → ~180,000 kWh/an (consistent with config YAML).
+3. **PV cost breakdown:** panels, inverters, mounting, cabling, connection, commissioning. EUR/kWp reference range (~700-1,000 EUR/kWp for ground-mounted).
 4. **EMS integration:** PV monitoring, surplus management, self-consumption optimization, renewable share reporting
 5. **PPA alternative:** key terms, certification (guarantees of origin), duration, price
-6. **Renewable share justification:** `% renovabil = (PV on-site + PPA certificat) / consum total post-proiect × 100`
+6. **Renewable share justification:** `% renovabil = (PV on-site + PPA certificat) / consum total post-proiect × 100`. `[TODO – de confirmat metoda de calcul cu Ghidul Solicitantului]`
 7. **Supporting documents needed:** PV offer, feasibility study, draft PPA, GO certificates
 
 ## Section 5: Environmental & Regulatory (`04_Mediu/`) — Iza-specific
@@ -193,16 +317,17 @@ By environmental factor:
 7. **Trafic** — aggregate trucks on local roads. Measures: agreed route, tonnage/hour limits, road maintenance.
 8. **Plan de refacere** — post-exploitation: terrain reprofiling, landscape reintegration, possible fish pond/recreational lake, planting.
 9. **Monitorizare** — parameters (water, air, noise), frequency, responsible party.
+10. **Conformitate DNSH** — summary paragraph on how the project aligns with Do No Significant Harm across the six environmental objectives. `[TODO – de dezvoltat dacă Ghidul Solicitantului solicită evaluare DNSH separată]`
 
 Each section: narrative + `[TODO – de completat cu date specifice din studiul de impact]`.
 
 ## Section 6: Financial (`05_Financiar/`)
 
 ### `01_Buget_detaliat.md` — Detailed Budget
-1. **Eligible costs table:** excavator electric, loader electric, crushing/screening line, conveyors, EMS, PV park, commissioning — each with EUR value `[TODO]`
+1. **Eligible costs table:** excavator electric, loader electric, crushing/screening line, conveyors, EMS, PV park, commissioning — each with EUR placeholder values from config ranges
 2. **Non-eligible costs table** (clearly marked): construction, engineering, consultancy, VAT
 3. **Funding summary table:** total project, total eligible, requested aid, own contribution (eligible), own contribution (non-eligible), aid intensity %
-4. **Notes:** `[TODO – verify ceilings and max intensity per current PRO INFRA scheme]`
+4. **Notes:** `[TODO – de verificat plafoane maxime și intensitate maximă admisă conform schemei PRO INFRA în vigoare la data depunerii]`
 
 ### `02_Analiza_cost_beneficiu.md` — Cost-Benefit Analysis
 1. **Total CAPEX** — reference to budget
@@ -218,7 +343,8 @@ Each section: narrative + `[TODO – de completat cu date specifice din studiul 
 
 ### `01_Lista_anexe.md` — Master Annex Checklist
 Table: `Nr. | Anexă | Tip document | Responsabil | Status`
-~25-30 rows covering all required supporting documents.
+
+Uses the same 27-row list from `03_Checklist_documente.md` but oriented as an annex tracking table (which annexes are ready, who is responsible for producing each one).
 
 ### `02_Scrisoare_intentie_clienti.md` — Letter of Intent Template
 - Header: client company data (infrastructure constructor)
@@ -226,6 +352,17 @@ Table: `Nr. | Anexă | Tip document | Responsabil | Status`
 - Signature block
 - Note: `[TODO – personalizat per client; minim 2-3 scrisori recomandate]`
 
-## README.md
+## Section 8: README.md
 
-Brief repo overview: what this package is, how to use it (open any .md in Word or editor, fill in [TODO] fields, consult project_config.yaml for centralized assumptions), disclaimer that all documents are templates requiring professional legal and technical review.
+Structured as follows:
+
+1. **Titlu:** Balastiera_Concept — Pachet documente PRO INFRA
+2. **Ce este acest repo:** pachet de șabloane și documente de referință pentru o cerere de finanțare PRO INFRA (Fondul pentru Modernizare) — investiție în eficiență energetică pentru o balastieră din Valea Izei, Maramureș
+3. **Cum se utilizează:**
+   - Deschideți `config/project_config.yaml` și actualizați valorile placeholder cu date reale
+   - Deschideți fiecare fișier `.md` în editor sau Word (via copy-paste sau pandoc)
+   - Completați toate câmpurile marcate `[de completat]` și `[TODO]`
+   - Consultați un avocat și un consultant de finanțări pentru adaptarea la versiunea curentă a Ghidului Solicitantului
+4. **Structura folderelor:** lista celor 7 foldere cu descriere scurtă (1 linie fiecare)
+5. **Disclaimer:** Toate documentele sunt șabloane orientative. Nu constituie consiliere juridică sau financiară. Trebuie adaptate de profesioniști la cadrul legal și la Ghidul Solicitantului în vigoare la data depunerii.
+6. **Licență:** `[TODO – de stabilit dacă e necesar]`
