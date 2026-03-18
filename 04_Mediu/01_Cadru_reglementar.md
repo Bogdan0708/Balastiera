@@ -1,4 +1,4 @@
-# Cadru Reglementar — Balastieră Valea Izei
+# Cadru Reglementar — Balastieră Valea Tisei
 
 **Proiect:** Balastiera_Concept
 **Schema:** PRO INFRA — Fondul pentru Modernizare
@@ -16,36 +16,33 @@
 | 4 | Autorizație de construire | Primăria UAT [de completat] | [de completat] | [de completat] |
 | 5 | Certificat de urbanism | CJ Maramureș / Primăria [de completat] | [de completat] | [de completat] |
 | 6 | Plan de refacere a mediului | APM Maramureș | [de completat] | [de completat] |
+| 7 | Evaluare adecvată Natura 2000 | APM Maramureș | [de completat] | [de completat] |
 
 > [TODO – de verificat cerințe actuale și termene pentru fiecare act de reglementare]
 
 ---
 
-## 2. Particularități Valea Izei
+## 2. Particularități Valea Tisei
 
-### Proximitate față de situri UNESCO
+### Natura 2000 și protecția habitatelor
 
-Zona Valea Izei se află în proximitatea unor situri incluse în patrimoniul UNESCO (bisericile de lemn din Maramureș). Este necesară evaluarea distanței față de cele mai apropiate monumente UNESCO și analiza impactului vizual al activității de exploatare asupra cadrului peisagistic protejat.
+Tisa superioară face parte din rețeaua Natura 2000. Orice proiect de exploatare agregat necesită evaluare adecvată obligatorie conform Directivei Habitate. `[TODO – identificare sit(uri) Natura 2000 afectate, specii și habitate protejate]`
 
-[TODO – de verificat distanța față de cele mai apropiate monumente UNESCO și cerințele autorităților de specialitate în domeniul patrimoniului cultural]
+### Impactul cumulativ al exploatărilor existente
 
-### Zonare PUG/PATZ
+Zona Teceu–Săpânța–Sarăsău–Sighet prezintă o concentrare ridicată de balastiere (legale și istorice ilegale). Evaluarea impactului de mediu trebuie să includă analiza cumulativă a tuturor exploatărilor existente și propuse pe acest sector al Tisei. `[TODO – inventar balastiere existente în raza de 10 km]`
 
-Amplasamentul trebuie verificat în raport cu destinația terenului conform Planului Urbanistic General al UAT și, după caz, al Planului de Amenajare a Teritoriului Județului Maramureș. Compatibilitatea utilizării ca balastieră cu regimul de zonare existent este o condiție prealabilă emiterii certificatului de urbanism și autorizației de construire.
+### Caracter internațional al Tisei
 
-[TODO – de verificat cu autoritatea locală compatibilitatea destinației terenului conform PUG/PATZ în vigoare]
+Tisa este râu internațional (România–Ucraina), sub jurisdicția ICPDR (International Commission for the Protection of the Danube River). Exploatarea din albia sau zona inundabilă poate necesita notificări transfrontaliere. `[TODO – verificare obligații conform Convenției de la Espoo și protocoalelor ICPDR]`
 
-### Regim hidrologic montan
+### Regim hidrologic
 
-Râul Iza prezintă un regim hidrologic specific zonei montane, cu debite variabile și risc de viituri. ABA Someș-Tisa poate impune cerințe speciale privind exploatarea din albii, inclusiv distanțe minime față de maluri, volume maxime de extracție și restricții sezoniere. Este necesară elaborarea unui studiu hidrologic care să fundamenteze avizul de gospodărire a apelor.
+Tisa are un debit multiannual de ~130 m³/s în secțiunea românească, cu câmpie aluvială largă. Exploatarea trebuie proiectată ținând cont de regimul de viituri și de dinamica sedimentelor. `[TODO – studiu hidrologic detaliat, aviz ABA Someș-Tisa]`
 
-[TODO – studiu hidrologic necesar; de consultat ABA Someș-Tisa privind cerințele specifice pentru extracția din albia Izei]
+### Context de aplicare a legii
 
-### Ihtiofaună protejată
-
-Bazinul hidrografic al Izei găzduiește specii de pești cu valoare ecologică ridicată, inclusiv specii posibil protejate la nivel european. Dacă perimetrul de exploatare se află în proximitatea ariilor naturale protejate Natura 2000, va fi necesară realizarea unui screening Natura 2000 și, eventual, a unei evaluări adecvate conform legislației de mediu aplicabile.
-
-[TODO – screening Natura 2000 în colaborare cu APM Maramureș; de identificat ariile Natura 2000 relevante și distanța față de perimetrul propus]
+Sectorul Tisa din Maramureș a fost subiectul unor cazuri mediatice de exploatare ilegală a agregatelor. Autoritățile (ANRM, ABA Someș-Tisa, GNM) aplică un control mai strict în această zonă. Proiectul trebuie să demonstreze conformitate completă și transparență maximă. `[TODO – verificare că perimetrul propus nu se suprapune cu zone restricționate sau cu exploatări anterioare sancționate]`
 
 ---
 
@@ -58,3 +55,5 @@ Lista domeniilor legislative aplicabile proiectului (referințele exacte la arti
 - **Resursele minerale** — legislație-cadru privind minele și resursele minerale, licențierea exploatărilor de agregate minerale `[TODO – referință lege cadru]`
 - **Eficiența energetică** — legislație-cadru privind eficiența energetică și utilizarea energiei din surse regenerabile `[TODO – referință lege cadru]`
 - **Ajutorul de stat / Fondul pentru Modernizare** — reglementări europene și naționale privind ajutorul de stat, schemele de finanțare PRO INFRA și Fondul pentru Modernizare `[TODO – referință lege cadru și ghidul solicitantului aplicabil]`
+- Convenția privind protecția și utilizarea cursurilor de apă transfrontiere `[TODO – referință]`
+- Directiva Habitate / Directiva Păsări (Natura 2000) `[TODO – referință]`
