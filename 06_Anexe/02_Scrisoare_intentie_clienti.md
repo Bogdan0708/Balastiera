@@ -17,7 +17,7 @@ Către: SC Balastiera Concept SRL
 
 **SCRISOARE DE INTENȚIE**
 
-Prin prezenta, [denumire client], reprezentată legal prin [nume, funcția], confirmăm cunoașterea proiectului de modernizare și eficientizare energetică a balastierei operate de SC Balastiera Concept SRL, situată în Valea Izei, județul Maramureș.
+Prin prezenta, [denumire client], reprezentată legal prin [nume, funcția], confirmăm cunoașterea proiectului de modernizare și eficientizare energetică a balastierei operate de SC Balastiera Concept SRL, situată în Valea Tisei, județul Maramureș.
 
 Exprimăm interesul de a achiziționa agregate minerale produse de Balastiera_Concept, după cum urmează:
 

@@ -8,7 +8,7 @@
 
 ## 1. Obiectul auditului
 
-Prezentul audit energetic vizează obiectivul **Balastiera_Concept**, situat în **Valea Izei, județul Maramureș**. Activitatea principală constă în extracția și prelucrarea agregatelor minerale (nisip și pietriș) din albia râului Iza.
+Prezentul audit energetic vizează obiectivul **Balastiera_Concept**, situat în **Valea Tisei, județul Maramureș**. Activitatea principală constă în extracția și prelucrarea agregatelor minerale (nisip și pietriș) din albia râului Tisa.
 
 - **Perimetrul de analiză:** [de completat]
 - **Perioada de referință:** [de completat]
