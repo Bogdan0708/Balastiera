@@ -6,7 +6,11 @@
 
 ## 1. Locație și context
 
-Balastiera_Concept este situată în Valea Izei, județul Maramureș, în coridorul Săcel–Sighetu Marmației. Amplasamentul se află în proximitatea DN18, asigurând acces facil pentru transportul agregatelor extrase către principalele rute de distribuție regionale. Zona prezintă resurse semnificative de agregate minerale (nisip și balast) în albia și terasa râului Iza, cu potențial ridicat de exploatare durabilă.
+Balastiera_Concept este situată în Valea Tisei, județul Maramureș, în coridorul Teceu–Săpânța–Sarăsău–Sighet. Amplasamentul se află în proximitatea DN18 și a coridorului de transport rutier și feroviar care urmărește cursul Tisei, asigurând acces facil pentru transportul agregatelor extrase către principalele rute de distribuție regionale și transfrontaliere.
+
+Tisa este unul dintre cele mai importante râuri ale Europei Centrale, cu un debit mediu de cca. 130 m³/s în sectorul superior maramureșean, și formează granița internațională dintre România și Ucraina pe o lungime semnificativă. Câmpia aluvială largă a Tisei conferă resurse importante de agregate minerale (nisip și balast), cu depozite aluvionare bine consolidate și lanțuri de aprovizionare cu agregate deja stabilite în regiune. Zona face parte din situl Natura 2000 și este supusă unui cadru de reglementare strict, ceea ce impune o abordare riguroasă din punct de vedere al evaluării de mediu și al gestionării impactului cumulativ cu exploatările existente.
+
+Proximitatea față de coridoarele de transport existente de-a lungul văii Tisei — drumuri naționale, căi ferate și infrastructuri de traversare a frontierei — asigură conectivitate directă la piețele de consum din Maramureș și din regiunile învecinate.
 
 Balastiera produce agregate minerale destinate proiectelor de infrastructură de transport din regiune, inclusiv drumuri, poduri, lucrări hidrotehnice și căi ferate. Produsele obținute — nisip sortat, pietriș și balast concasat — satisfac cerințele tehnice ale standardelor naționale și europene aplicabile lucrărilor de infrastructură publică.
 
