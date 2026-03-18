@@ -11,11 +11,12 @@ nr_registru_comert: "J24/0000/2020"  # TODO: de actualizat cu date reale
 caen_code_primary: "0812"  # TODO: de actualizat cu date reale
 reprezentant_legal: "[de completat]"  # TODO: de actualizat cu date reale
 
-# --- Locatie (Iza-specific) ---
+# --- Locatie (Tisa-specific) ---
+# NOTA: Tisa este un rau international (Romania-Ucraina); implica ICPDR si reglementari transfrontaliere
 locatie:
   judet: "Maramures"  # TODO: de actualizat cu date reale
   uat: "[de completat]"  # TODO: de actualizat cu date reale
-  zona: "Valea Izei, corridor Sacel-Sighetu Marmatiei"  # TODO: de actualizat cu date reale
+  zona: "Valea Tisei, corridor Teceu-Sapanta-Sarasau-Sighet"  # TODO: de actualizat cu date reale
   coordonate_gps: "[de completat]"  # TODO: de actualizat cu date reale
   tip_proprietate: "[de completat]"  # concesiune / inchiriere / proprietate  # TODO: de actualizat cu date reale
   numar_cadastral: "[de completat]"  # TODO: de actualizat cu date reale

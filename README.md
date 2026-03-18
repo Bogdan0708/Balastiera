@@ -2,7 +2,7 @@
 
 ## Ce este acest repo
 
-Pachet de șabloane și documente de referință pentru o cerere de finanțare în cadrul schemei de ajutor de stat **PRO INFRA** (Fondul pentru Modernizare, Ministerul Transporturilor și Infrastructurii). Proiectul vizează o investiție în eficiență energetică pentru o balastieră din Valea Izei, județul Maramureș.
+Pachet de șabloane și documente de referință pentru o cerere de finanțare în cadrul schemei de ajutor de stat **PRO INFRA** (Fondul pentru Modernizare, Ministerul Transporturilor și Infrastructurii). Proiectul vizează o investiție în eficiență energetică pentru o balastieră din Valea Tisei, județul Maramureș.
 
 ## Cum se utilizează
 
